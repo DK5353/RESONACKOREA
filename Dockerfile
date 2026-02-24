@@ -8,8 +8,8 @@ WORKDIR /app/frontend
 # Copy package files first for better caching
 COPY frontend/package*.json ./
 
-# Install dependencies
-RUN npm ci --only=production=false
+# Install dependencies (devDependencies 포함 - 빌드에 필요)
+RUN npm ci
 
 # Copy source code
 COPY frontend/ ./
